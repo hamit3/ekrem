@@ -139,7 +139,7 @@
     _initState(phase) {
       const mode = MODES[this.selectedMode];
       const groundY = this._computeGroundY();
-      const playerX = Math.round(Math.min(240, Math.max(110, this.renderer.width * 0.19)));
+      const playerX = Math.round(Math.min(240, Math.max(58, this.renderer.width * 0.17)));
 
       this.state = {
         phase, // 'menu' | 'playing' | 'paused' | 'victory_run' | 'victory' | 'gameover'
@@ -212,7 +212,7 @@
         const dy = newGround - this.state.groundY;
         this.state.groundY = newGround;
         this.state.player.y += dy;
-        this.state.player.x = Math.round(Math.min(240, Math.max(110, this.renderer.width * 0.19)));
+        this.state.player.x = Math.round(Math.min(240, Math.max(58, this.renderer.width * 0.17)));
         for (const o of this.state.obstacles) o.y += dy;
         for (const c of this.state.collectibles) c.y += dy;
       });
