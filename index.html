@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Diploma Koşusu — Beyazıt Yolu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Main High-DPI Canvas -->
+    <canvas id="gameCanvas" aria-label="Diploma Koşusu Oyun Ekranı"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-card integrity-card" title="Diploma Bütünlüğü">
+          <span class="hud-label">DİPLOMA HAKKI</span>
+          <div id="heartsContainer" class="seals-row">
+            <span class="seal active" aria-label="Hak 1"></span>
+            <span class="seal active" aria-label="Hak 2"></span>
+            <span class="seal active" aria-label="Hak 3"></span>
+          </div>
+        </div>
+        <div class="hud-card stamina-card">
+          <span class="hud-label">TOKAT HAZIR</span>
+          <div class="cooldown-track">
+            <div id="slapCooldownBar" class="cooldown-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="stageLabel" class="stage-name">1. BÖLÜM · SAHİL YOLU</span>
+            <span id="distanceLabel" class="distance-readout">0 / 1200 m</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+            <div id="runnerMarker" class="runner-marker"></div>
+            <div class="gate-marker" title="İstanbul Üniversitesi Beyazıt Kapısı">🏛️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">SINAV PUANI</span>
+            <span id="scoreValue" class="score-num">0</span>
+          </div>
+          <div class="score-divider"></div>
+          <div class="score-col">
+            <span class="hud-label">GANO</span>
+            <span id="gpaValue" class="gpa-num">2.00</span>
+          </div>
+          <div id="comboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="muteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="pauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Speed & Threat Banner -->
+    <div id="stageBanner" class="stage-banner hidden">
+      <div class="stage-banner-eyebrow" id="bannerEyebrow">BÖLÜM 2</div>
+      <div class="stage-banner-title" id="bannerTitle">VEZNECİLER BÜROKRASİSİ</div>
+    </div>
+
+    <!-- Subtle On-Screen Controls Hint / Touch Controls -->
+    <div id="controlsBar" class="controls-bar hidden">
+      <div class="control-pills">
+        <span class="key-hint"><kbd>SPACE</kbd> / <kbd>↑</kbd> Zıpla (x2)</span>
+        <span class="key-hint"><kbd>↓</kbd> / <kbd>S</kbd> Eğil &amp; Kay</span>
+        <span class="key-hint accent"><kbd>F</kbd> / <kbd>→</kbd> / <kbd>Tık</kbd> Tokat At</span>
+      </div>
+      <div class="touch-controls">
+        <button id="touchSlide" class="touch-btn" type="button">↓ KAY</button>
+        <button id="touchJump" class="touch-btn" type="button">↑ ZIPLA</button>
+        <button id="touchSlap" class="touch-btn touch-btn-slap" type="button">✋ TOKAT</button>
+      </div>
+    </div>
+
+    <!-- Start Overlay -->
+    <section id="startOverlay" class="overlay visible">
+      <div class="modal-card start-card">
+        <div class="crest-badge">
+          <span class="crest-icon">🎓</span>
+          <span>İSTANBUL · BEYAZIT YOLU</span>
+        </div>
+        <h1 class="game-title">DİPLOMA KOŞUSU</h1>
+        <p class="game-subtitle">
+          Diplomasını iptal etmeye çalışan bürokrasi dalgası peşinde! Beyazıt Kapısı'na kadar koş,
+          sınav puanlarını topla, engellerden kaç ve yolunu kesenlere okkalı bir tokat yapıştır.
+        </p>
+
+        <div class="controls-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>SPACE</kbd> <kbd>↑</kbd></div>
+            <div class="ctrl-desc"><strong>Zıpla &amp; Çift Zıpla</strong><span>Dosya yığınları ve barikatları aş</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>↓</kbd> <kbd>S</kbd></div>
+            <div class="ctrl-desc"><strong>Eğil &amp; Hızlı İn</strong><span>Uçan iptal damgalarının altından kay</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>F</kbd> <kbd>→</kbd> <kbd>SOL TIK</kbd></div>
+            <div class="ctrl-desc"><strong>Tokat At</strong><span>Önünü kesen engelleyicileri savur</span></div>
+          </div>
+        </div>
+
+        <div class="mode-selector" role="radiogroup" aria-label="Oyun Modu">
+          <button id="modeStoryBtn" class="mode-btn active" type="button" data-mode="story">
+            <strong>Hikâye Modu</strong>
+            <span>1200m · Diplomayı Al</span>
+          </button>
+          <button id="modeHardBtn" class="mode-btn" type="button" data-mode="hard">
+            <strong>Zorlu Süreç</strong>
+            <span>1600m · Yüksek Hız</span>
+          </button>
+          <button id="modeEndlessBtn" class="mode-btn" type="button" data-mode="endless">
+            <strong>Sonsuz Koşu</strong>
+            <span>Rekor Kır · Sınırsız</span>
+          </button>
+        </div>
+
+        <div class="start-footer">
+          <button id="startBtn" class="primary-btn" type="button">
+            <span>KOŞUYA BAŞLA</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="bestScoreStrip" class="best-strip hidden">
+            En Yüksek Puan: <strong id="bestScoreValue">0</strong> · Alınan Diploma: <strong id="diplomasWonValue">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">OYUN DURAKLATILDI</div>
+        <h2 class="modal-title">Kısa Bir Mola</h2>
+        <p class="modal-desc">Bürokrasi beklemiyor, koşuya devam etmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="resumeBtn" class="primary-btn" type="button">Devam Et</button>
+          <button id="restartFromPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="menuFromPauseBtn" class="ghost-btn" type="button">Ana Menü</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay (Diploma Cancelled) -->
+    <section id="gameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="cancelStamp">İPTAL EDİLDİ</div>
+        <div class="eyebrow-tag danger">KOMİSYON ENGELİNE TAKILDIN</div>
+        <h2 class="modal-title">Diploma Süreci Durduruldu</h2>
+        <p id="gameOverReason" class="modal-desc">
+          Bürokrasi engelleri hızını kesti, ancak itiraz hakkın her zaman saklı!
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">KAT EDİLEN MESAFE</span>
+            <strong id="goDistance" class="stat-value">0 m</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">SINAV PUANI</span>
+            <strong id="goScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ATILAN TOKAT</span>
+            <strong id="goSlaps" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">GANO</span>
+            <strong id="goGpa" class="stat-value">2.00</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="retryBtn" class="primary-btn" type="button">Tekrar Koş (Space)</button>
+          <button id="menuFromGoBtn" class="secondary-btn" type="button">Ana Menü</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory Overlay (Official Diploma Certificate!) -->
+    <section id="victoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">🏛️</div>
+              <div class="diploma-republic">TÜRKİYE CUMHURİYETİ</div>
+              <h2 class="diploma-uni">İSTANBUL ÜNİVERSİTESİ</h2>
+              <div class="diploma-faculty">İŞLETME FAKÜLTESİ · LİSANS DİPLOMASI</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Tüm bürokrasi engellerini aşarak, sınav puanlarını başarıyla tamamlayan</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                Lisans öğrenimini üstün azim ve çeviklikle bitirerek bu resmi diplomayı almaya hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>SINAV PUANI</span>
+                <strong id="vicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>GANO</span>
+                <strong id="vicGpa">4.00</strong>
+              </div>
+              <div class="d-metric">
+                <span>TOKAT SAYISI</span>
+                <strong id="vicSlaps">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>DERECE</span>
+                <strong id="vicRank">Yüksek Onur</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">Fakülte Dekanlığı</div>
+                <span class="sig-sub">Beyazıt · İstanbul</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>RESMİ</span>
+                  <strong>ONAYLI</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Üniversite Rektörlüğü</div>
+                <span class="sig-sub">Diploma No: İÜ-1994</span>
+              </div>
+            </div>
+
+            <div id="approvedStamp" class="approved-stamp">GEÇERLİDİR · ONAYLANDI</div>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="playAgainVictoryBtn" class="primary-btn" type="button">Tekrar Oyna</button>
+          <button id="tryEndlessBtn" class="secondary-btn" type="button">Sonsuz Modu Dene</button>
+          <button id="menuFromVictoryBtn" class="ghost-btn" type="button">Ana Menü</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
