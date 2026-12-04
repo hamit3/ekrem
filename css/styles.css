@@ -987,7 +987,233 @@ kbd {
   gap: 10px;
 }
 
-/* ==================== CAMPAIGN HUB (GENEL AÇILIŞ EKRANI) ==================== */
+/* ==================== GAME TITLE SCREEN (GENEL AÇILIŞ EKRANI) ==================== */
+.title-screen-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 26, 0.72) 0%,
+    rgba(8, 13, 26, 0.16) 40%,
+    rgba(8, 13, 26, 0.28) 62%,
+    rgba(7, 11, 22, 0.88) 100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  align-items: stretch;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.title-screen {
+  width: min(920px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(10, 16, 30, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(231, 190, 98, 0.34);
+  font-size: 12.5px;
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.title-topbar .rank-pill {
+  background: rgba(10, 16, 30, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(231, 190, 98, 0.34);
+  padding: 7px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.rank-icon {
+  font-size: 14px;
+}
+
+.title-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: auto 0;
+  padding: 6px 12px;
+}
+
+.title-eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: rgba(10, 16, 30, 0.68);
+  border: 1px solid rgba(231, 190, 98, 0.42);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-logo {
+  font-size: clamp(36px, 6.8vw, 68px);
+  letter-spacing: 0.08em;
+  line-height: 1.02;
+  margin: 0;
+  filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.8));
+}
+
+.hero-play-btn {
+  padding: 16px 38px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 99px;
+  box-shadow: 0 14px 38px rgba(217, 159, 50, 0.52), 0 0 0 2px rgba(255, 240, 190, 0.4);
+  animation: heroPulse 2.2s ease-in-out infinite;
+}
+
+.play-tri {
+  font-size: 15px;
+}
+
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 14px 38px rgba(217, 159, 50, 0.48), 0 0 0 2px rgba(255, 240, 190, 0.35); }
+  50% { transform: scale(1.03); box-shadow: 0 18px 46px rgba(255, 214, 110, 0.65), 0 0 0 4px rgba(255, 240, 190, 0.55); }
+}
+
+.stage-dock {
+  width: 100%;
+  background: rgba(10, 16, 30, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(231, 190, 98, 0.32);
+  border-radius: 20px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+}
+
+.stage-dock-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.stage-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.stage-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px 8px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1.5px solid rgba(255, 255, 255, 0.11);
+  color: var(--text-main);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.stage-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(231, 190, 98, 0.6);
+  background: rgba(231, 190, 98, 0.12);
+}
+
+.stage-tile.is-active {
+  background: linear-gradient(160deg, rgba(231, 190, 98, 0.24), rgba(18, 28, 52, 0.85));
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(231, 190, 98, 0.35);
+}
+
+.stage-tile.is-completed {
+  background: linear-gradient(160deg, rgba(32, 180, 118, 0.22), rgba(15, 26, 46, 0.85));
+  border-color: rgba(52, 211, 153, 0.65);
+}
+
+.stage-tile.is-locked {
+  opacity: 0.56;
+}
+
+.stage-tile.is-locked:hover {
+  opacity: 0.82;
+}
+
+.tile-num {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(255, 224, 138, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-state {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.tile-state.done {
+  color: #4ade80;
+}
+
+.tile-state.play {
+  color: var(--gold-bright);
+}
+
+.tile-state.lock {
+  font-size: 9px;
+  opacity: 0.78;
+}
+
+.tile-icon {
+  font-size: 23px;
+  line-height: 1.1;
+  margin-top: 3px;
+}
+
+.tile-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f4f6fb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
 .hub-card {
   width: min(820px, 100%);
   max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -1666,6 +1892,117 @@ kbd {
   color: #ffe4e6;
 }
 
+/* ==================== CHAPTER 7 (STUDENTS LANE CONTROLS) ==================== */
+.m7-action-row {
+  width: min(820px, 100%);
+  justify-content: center;
+  gap: 8px;
+}
+
+.m7-nav-btn {
+  flex: 0 0 48px;
+  padding: 12px 6px;
+  font-size: 16px;
+}
+
+/* ==================== CHAPTER 8 (TV DEBATE CONTROLS) ==================== */
+.m8-trust-box {
+  min-width: 145px;
+}
+
+.m8-action-row {
+  width: min(860px, 100%);
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==================== CHAPTER 9 (BALLOT WATCH WAR ROOM) ==================== */
+.m9-region-row {
+  width: min(840px, 100%);
+  justify-content: center;
+  gap: 7px;
+}
+
+.m9-reg-btn {
+  flex: 1;
+  padding: 11px 6px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.m9-reg-btn.m9-ev-tally {
+  background: rgba(22, 163, 74, 0.36);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.m9-reg-btn.m9-ev-outage {
+  background: rgba(220, 38, 38, 0.44);
+  border-color: #ff4d4f;
+  color: #fee2e2;
+}
+
+.m9-reg-btn.m9-ev-recount {
+  background: rgba(217, 159, 50, 0.38);
+  border-color: #ffe08a;
+  color: #fef3c7;
+}
+
+/* ==================== CHAPTER 10 (GRAND FINALE & PRESIDENCY) ==================== */
+.m10-shield-pill {
+  padding: 7px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.m10-shield-pill.is-on {
+  background: rgba(22, 163, 74, 0.28);
+  border-color: #4ade80;
+  color: #bbf7d0;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+}
+
+.oath-card {
+  width: min(600px, 100%);
+  text-align: center;
+  border-color: rgba(231, 190, 98, 0.65);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 42px rgba(231, 190, 98, 0.25);
+}
+
+.oath-title {
+  font-size: clamp(22px, 3.6vw, 32px);
+  margin-bottom: 14px;
+}
+
+.oath-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(16px, 2.4vw, 21px);
+  line-height: 1.55;
+  color: #fff6dc;
+  background: rgba(231, 190, 98, 0.09);
+  border: 1px solid rgba(231, 190, 98, 0.32);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.presidency-border {
+  background: linear-gradient(135deg, #c82333, #ffe08a 28%, #b8832c 55%, #d9383a 80%, #ffe08a 100%);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78), 0 0 56px rgba(255, 224, 138, 0.42);
+}
+
+.presidency-banner {
+  background: linear-gradient(135deg, rgba(217, 56, 58, 0.28), rgba(231, 190, 98, 0.28));
+  border-color: rgba(255, 224, 138, 0.75);
+}
+
 @keyframes popIn {
   0% { transform: scale(0.6); }
   100% { transform: scale(1); }
@@ -1738,6 +2075,62 @@ kbd {
   .hub-footer .primary-btn {
     font-size: 12.5px;
     padding: 12px 14px;
+  }
+
+  .title-screen-overlay {
+    padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .title-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+  }
+
+  .hero-logo {
+    font-size: clamp(30px, 9.5vw, 44px);
+  }
+
+  .hero-play-btn {
+    padding: 14px 26px;
+    font-size: 14px;
+    width: auto;
+  }
+
+  .stage-dock {
+    padding: 8px 8px 9px;
+    border-radius: 16px;
+  }
+
+  .stage-tiles {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+  }
+
+  .stage-tile {
+    padding: 8px 3px 6px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+
+  .tile-num {
+    top: 3px;
+    left: 4px;
+    font-size: 8px;
+  }
+
+  .tile-state {
+    top: 3px;
+    right: 4px;
+    font-size: 8.5px;
+  }
+
+  .tile-icon {
+    font-size: 19px;
+  }
+
+  .tile-name {
+    font-size: 9px;
   }
 
   .crest-badge {
@@ -1914,6 +2307,45 @@ kbd {
 
   .m3-gauges .vital-item {
     min-width: 54px;
+  }
+
+  .m7-action-row {
+    gap: 5px;
+  }
+
+  .m7-nav-btn {
+    flex: 0 0 38px;
+    padding: 11px 4px;
+    font-size: 13px;
+  }
+
+  .m8-trust-box {
+    min-width: 110px;
+  }
+
+  .m8-action-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .m8-action-row .touch-btn-slap {
+    grid-column: 1 / -1;
+  }
+
+  .m9-region-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .m9-reg-btn {
+    padding: 10px 4px;
+    font-size: 10.5px;
+  }
+
+  .m10-shield-pill {
+    display: none;
   }
 }
 

@@ -87,56 +87,40 @@
       </div>
     </div>
 
-    <!-- ==================== GENERAL OPENING SCREEN (CAMPAIGN HUB) ==================== -->
-    <section id="campaignHubOverlay" class="overlay visible">
-      <div class="modal-card hub-card">
-        <div class="hub-header">
-          <div class="hub-eyebrow-row">
-            <div class="crest-badge">
-              <span class="crest-icon">🇹🇷</span>
-              <span>BEYAZIT'TAN ÇANKAYA'YA · 10 AŞAMA</span>
-            </div>
-            <div class="rank-pill">
-              <span class="rank-label">ÜNVAN</span>
-              <strong id="campaignRankValue">Yolun Başında</strong>
-            </div>
+    <!-- ==================== GENERAL OPENING SCREEN (GAME TITLE SCREEN) ==================== -->
+    <section id="campaignHubOverlay" class="overlay title-screen-overlay visible">
+      <div class="title-screen">
+        <!-- Minimal Top Bar -->
+        <div class="title-topbar">
+          <div class="rank-pill">
+            <span class="rank-icon">🇹🇷</span>
+            <strong id="campaignRankValue">Yolun Başında</strong>
           </div>
-
-          <h1 class="game-title hub-title">BÜYÜK YOLCULUK</h1>
-          <p class="game-subtitle hub-subtitle">
-            Ekrem İmamoğlu'nun diplomadan Cumhurbaşkanlığı'na uzanan 10 aşamalık serüveni.
-            Her görevi tamamladıkça bir sonraki aşamanın kilidi açılır!
-          </p>
-
-          <div class="campaign-progress-card">
-            <div class="cp-row">
-              <span class="cp-title">CUMHURBAŞKANLIĞI YOLCULUĞU</span>
-              <div class="cp-stats">
-                <span id="campaignProgressText" class="cp-count">0 / 10 GÖREV</span>
-                <span class="cp-dot">·</span>
-                <span class="cp-score">Toplam Puan: <strong id="campaignTotalScore">0</strong></span>
-              </div>
-            </div>
-            <div class="cp-track">
-              <div id="campaignProgressFill" class="cp-fill"></div>
-            </div>
+          <div class="title-stats-pill">
+            <span id="campaignProgressText" class="cp-count">0 / 10</span>
+            <span class="cp-dot">·</span>
+            <span class="cp-score">🏆 <strong id="campaignTotalScore">0</strong></span>
           </div>
         </div>
 
-        <div class="hub-list-header">
-          <span>GÖREV HARİTASI</span>
-          <span class="hub-list-hint">Sırayla tamamla, yeni görevleri aç</span>
-        </div>
-
-        <div id="campaignMissionList" class="mission-list" role="list" aria-label="Kampanya Görevleri">
-          <!-- Populated dynamically by js/campaign.js -->
-        </div>
-
-        <div class="hub-footer">
-          <button id="hubPrimaryCtaBtn" class="primary-btn" type="button">
-            <span id="hubPrimaryCtaText">1. GÖREV · DİPLOMA KOŞUSU (GÖREVE BAŞLA)</span>
-            <span class="btn-arrow">→</span>
+        <!-- Open Hero Centerpiece (Canvas visible behind!) -->
+        <div class="title-hero">
+          <div class="title-eyebrow">EKREM İMAMOĞLU · BEYAZIT'TAN ÇANKAYA'YA</div>
+          <h1 class="game-title hero-logo">BÜYÜK YOLCULUK</h1>
+          <button id="hubPrimaryCtaBtn" class="primary-btn hero-play-btn" type="button">
+            <span class="play-tri">▶</span>
+            <span id="hubPrimaryCtaText">OYNA · 1. DİPLOMA KOŞUSU</span>
           </button>
+        </div>
+
+        <!-- Sleek Visual 10-Stage Dock -->
+        <div class="stage-dock">
+          <div class="stage-dock-progress">
+            <div id="campaignProgressFill" class="cp-fill"></div>
+          </div>
+          <div id="campaignMissionList" class="stage-tiles" role="list" aria-label="10 Aşama">
+            <!-- Populated dynamically by js/campaign.js -->
+          </div>
         </div>
       </div>
     </section>
@@ -1309,6 +1293,1178 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== CHAPTER 6: EMEKLİLERE YARDIM ET ==================== -->
+    <header id="m6Hud" class="hud m6-hud hidden">
+      <div class="hud-left m2-vitals-card">
+        <div class="vital-item">
+          <div class="vital-top">
+            <span>MEMNUNİYET</span>
+            <strong id="m6SatVal">%85</strong>
+          </div>
+          <div class="vital-track">
+            <div id="m6SatBar" class="vital-fill fill-health" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="vital-item">
+          <div class="vital-top">
+            <span>GÖNÜLLÜ</span>
+            <strong id="m6VolVal">%0</strong>
+          </div>
+          <div class="vital-track">
+            <div id="m6VolBar" class="vital-fill fill-moral" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="m6PhaseLabel" class="stage-name">KALAN SÜRE · 85 sn</span>
+            <span id="m6ServedLabel" class="distance-readout">0 / 35 EMEKLİ</span>
+          </div>
+          <div class="progress-track">
+            <div id="m6ProgressFill" class="progress-fill"></div>
+            <div class="gate-marker" title="Emekli Dayanışma Madalyası">🤝</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">DAYANIŞMA PUANI</span>
+            <span id="m6ScoreVal" class="score-num">0</span>
+          </div>
+          <div id="m6ComboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="m6MuteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="m6PauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="m6ControlsBar" class="controls-bar m2-controls-bar hidden">
+      <div class="touch-controls m2-action-row">
+        <button id="m6Btn0" class="touch-btn m2-act-btn pad-green" type="button">🛒 [1] PAZAR</button>
+        <button id="m6Btn1" class="touch-btn m2-act-btn pad-blue" type="button">💡 [2] FATURA</button>
+        <button id="m6Btn2" class="touch-btn m2-act-btn pad-gold" type="button">🍲 [3] YEMEK</button>
+        <button id="m6Btn3" class="touch-btn m2-act-btn pad-rose" type="button">💳 [4] İKRAMİYE</button>
+      </div>
+    </div>
+
+    <!-- Chapter 6 Briefing -->
+    <section id="m6StartOverlay" class="overlay hidden">
+      <div class="modal-card start-card">
+        <div class="briefing-topbar">
+          <button id="m6BackToHubBtn" class="back-pill-btn" type="button">← Yolculuk Haritası</button>
+          <div class="crest-badge">
+            <span class="crest-icon">🤝</span>
+            <span>6. GÖREV · HALK PAZARI &amp; KENT LOKANTASI</span>
+          </div>
+        </div>
+        <h1 class="game-title">EMEKLİLERE YARDIM ET</h1>
+        <p class="game-subtitle">
+          Emekli Dayanışma Meydanı'nda sıra büyüyor! Gelen emeklilerin ihtiyaç balonlarına bak,
+          sabırları tükenmeden doğru destek paketini ulaştır ve 35 emeklinin yüzünü güldür!
+        </p>
+
+        <div class="controls-grid m2-ctrl-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>1</kbd> <kbd>🛒</kbd></div>
+            <div class="ctrl-desc"><strong>Pazar Çantası</strong><span>Taze sebze ve meyve desteği</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>2</kbd> <kbd>💡</kbd></div>
+            <div class="ctrl-desc"><strong>Fatura Desteği</strong><span>Elektrik ve doğalgaz ödemesi</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>3</kbd> <kbd>🍲</kbd></div>
+            <div class="ctrl-desc"><strong>Kent Lokantası</strong><span>Sıcak ve sağlıklı yemek menüsü</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>4</kbd> <kbd>💳</kbd></div>
+            <div class="ctrl-desc"><strong>Bayram İkramiyesi</strong><span>Emekli destek kartı (veya emekliye dokun!)</span></div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="m6StartBtn" class="primary-btn" type="button">
+            <span>DAYANIŞMAYI BAŞLAT</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="m6BestStrip" class="best-strip hidden">
+            En Yüksek Dayanışma Puanı: <strong id="m6BestScoreVal">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6 Pause -->
+    <section id="m6PauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">6. GÖREV DURAKLATILDI</div>
+        <h2 class="modal-title">Kısa Bir Mola</h2>
+        <p class="modal-desc">Kent Lokantası ve Pazar sırası seni bekliyor, devam etmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="m6ResumeBtn" class="primary-btn" type="button">Devam Et</button>
+          <button id="m6RestartPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="m6HubPauseBtn" class="ghost-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6 Game Over -->
+    <section id="m6GameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="m6FailStamp">SIRA YETİŞMEDİ</div>
+        <div class="eyebrow-tag danger">YOĞUNLUK ARTTI</div>
+        <h2 class="modal-title">Tekrar Yetişebilirsin!</h2>
+        <p id="m6GoReason" class="modal-desc">1-4 tuşlarını veya doğrudan emeklilere dokunarak daha hızlı destek ulaştır!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">YARDIM EDİLEN</span>
+            <strong id="m6GoServed" class="stat-value">0 / 35</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DAYANIŞMA PUANI</span>
+            <strong id="m6GoScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MEMNUNİYET</span>
+            <strong id="m6GoSat" class="stat-value">%0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">EN YÜKSEK KOMBO</span>
+            <strong id="m6GoCombo" class="stat-value">x0</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="m6RetryBtn" class="primary-btn" type="button">Tekrar Dene (Space)</button>
+          <button id="m6HubGoBtn" class="secondary-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6 Victory (Emekli Dayanışma Madalyası!) -->
+    <section id="m6VictoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">🤝</div>
+              <div class="diploma-republic">BÜYÜK YOLCULUK · 6. AŞAMA</div>
+              <h2 class="diploma-uni">EMEKLİ DAYANIŞMA MADALYASI</h2>
+              <div class="diploma-faculty">HALK PAZARI &amp; KENT LOKANTASI · SOSYAL DESTEK BERATI</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Zorlu günlerde emeklilerin yanında durarak dayanışma zinciri kuran</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                Pazar, fatura, sıcak yemek ve ikramiye desteklerini eksiksiz ulaştırarak Emekli Dayanışma Madalyası almaya hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>DAYANIŞMA PUANI</span>
+                <strong id="m6VicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>YARDIM EDİLEN</span>
+                <strong id="m6VicServed">35 Emekli</strong>
+              </div>
+              <div class="d-metric">
+                <span>MEMNUNİYET</span>
+                <strong id="m6VicSat">%100</strong>
+              </div>
+              <div class="d-metric">
+                <span>DERECE</span>
+                <strong id="m6VicRank">Emeklinin Dostu</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">Kent Lokantası Kaydı</div>
+                <span class="sig-sub">Halk Pazarı Meydanı</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>TAM</span>
+                  <strong>DESTEK</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Emekliler Meclisi</div>
+                <span class="sig-sub">Dayanışma Onayı</span>
+              </div>
+            </div>
+
+            <div id="m6ApprovedStamp" class="approved-stamp">DAYANIŞMA · TAMAMLANDI</div>
+          </div>
+        </div>
+
+        <div id="m6NextUnlockBanner" class="next-unlock-banner hidden">
+          <span class="unlock-icon">🔓</span>
+          <div class="unlock-copy">
+            <strong>SONRAKİ GÖREV AÇILDI</strong>
+            <span id="m6NextUnlockTitle">7. Görev: Öğrencilere Yardım Et</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="m6HubVictoryBtn" class="primary-btn" type="button">Yolculuk Haritasına Dön →</button>
+          <button id="m6PlayAgainBtn" class="secondary-btn" type="button">Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 7: ÖĞRENCİLERE YARDIM ET ==================== -->
+    <header id="m7Hud" class="hud m7-hud hidden">
+      <div class="hud-left m3-left-stack">
+        <div class="hud-card integrity-card" title="Kaçırma Hakkı">
+          <span class="hud-label">HAK</span>
+          <div id="m7Hearts" class="seals-row">
+            <span class="seal active" aria-label="Hak 1"></span>
+            <span class="seal active" aria-label="Hak 2"></span>
+            <span class="seal active" aria-label="Hak 3"></span>
+          </div>
+        </div>
+        <div class="m2-vitals-card m3-gauges">
+          <div class="vital-item">
+            <div class="vital-top">
+              <span>KÜTÜPHANE</span>
+              <strong id="m7BonusVal">HAZIR</strong>
+            </div>
+            <div class="vital-track">
+              <div id="m7BonusBar" class="vital-fill fill-moral" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="m7PhaseLabel" class="stage-name">7. GÖREV · KAMPÜS &amp; YURTLAR</span>
+            <span id="m7HelpedLabel" class="distance-readout">0 / 40 ÖĞRENCİ</span>
+          </div>
+          <div class="progress-track">
+            <div id="m7ProgressFill" class="progress-fill"></div>
+            <div class="gate-marker" title="Gençlik ve Eğitim Beratı">📚</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">EĞİTİM PUANI</span>
+            <span id="m7ScoreVal" class="score-num">0</span>
+          </div>
+          <div id="m7ComboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="m7MuteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="m7PauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="m7ControlsBar" class="controls-bar m2-controls-bar hidden">
+      <div class="touch-controls m7-action-row">
+        <button id="m7BtnUp" class="touch-btn m7-nav-btn" type="button">▲</button>
+        <button id="m7BtnDown" class="touch-btn m7-nav-btn" type="button">▼</button>
+        <button id="m7Btn0" class="touch-btn m2-act-btn pad-gold" type="button">🎓 [1] BURS</button>
+        <button id="m7Btn1" class="touch-btn m2-act-btn pad-green" type="button">🏠 [2] YURT</button>
+        <button id="m7Btn2" class="touch-btn m2-act-btn pad-blue" type="button">🚇 [3] ULAŞIM</button>
+        <button id="m7Btn3" class="touch-btn m2-act-btn pad-rose" type="button">📘 [4] KİTAP</button>
+      </div>
+    </div>
+
+    <!-- Chapter 7 Briefing -->
+    <section id="m7StartOverlay" class="overlay hidden">
+      <div class="modal-card start-card">
+        <div class="briefing-topbar">
+          <button id="m7BackToHubBtn" class="back-pill-btn" type="button">← Yolculuk Haritası</button>
+          <div class="crest-badge">
+            <span class="crest-icon">📚</span>
+            <span>7. GÖREV · ÜNİVERSİTE KAMPÜSÜ &amp; YURTLAR</span>
+          </div>
+        </div>
+        <h1 class="game-title">ÖĞRENCİLERE YARDIM ET</h1>
+        <p class="game-subtitle">
+          4 kampüs koridorunda ilerleyen gençlere burs, yurt anahtarı, ücretsiz ulaşım kartı ve ders kitapları fırlat!
+          Yüksek Kira ve Kontenjan Dolu engellerini parçala, 40 öğrenciye destek ulaştır!
+        </p>
+
+        <div class="controls-grid m2-ctrl-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>W</kbd> <kbd>S</kbd></div>
+            <div class="ctrl-desc"><strong>Koridor Değiştir</strong><span>4 kampüs şeridi arasında hızla geç</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div>
+            <div class="ctrl-desc"><strong>Destek Fırlat</strong><span>🎓 Burs · 🏠 Yurt · 🚇 Ulaşım · 📘 Kitap</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>SPACE</kbd> <kbd>ŞERİDE TIK</kbd></div>
+            <div class="ctrl-desc"><strong>Akıllı Pas</strong><span>Bulunduğun şeritteki ihtiyacı anında at</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>📚 ALTIN KÜTÜPHANE</kbd></div>
+            <div class="ctrl-desc"><strong>5 sn Çift Destek</strong><span>Vurunca tüm koridorlara otomatik yağmur!</span></div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="m7StartBtn" class="primary-btn" type="button">
+            <span>KAMPÜSE ÇIK VE DESTEK OL</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="m7BestStrip" class="best-strip hidden">
+            En Yüksek Eğitim Puanı: <strong id="m7BestScoreVal">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7 Pause -->
+    <section id="m7PauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">7. GÖREV DURAKLATILDI</div>
+        <h2 class="modal-title">Kısa Bir Teneffüs</h2>
+        <p class="modal-desc">Kampüste öğrenciler destek bekliyor, devam etmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="m7ResumeBtn" class="primary-btn" type="button">Devam Et</button>
+          <button id="m7RestartPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="m7HubPauseBtn" class="ghost-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7 Game Over -->
+    <section id="m7GameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="m7FailStamp">DESTEK YETİŞMEDİ</div>
+        <div class="eyebrow-tag danger">KAMPÜS YOĞUNLUĞU ARTTI</div>
+        <h2 class="modal-title">Gençler Seni Bekliyor!</h2>
+        <p id="m7GoReason" class="modal-desc">Doğru koridora geçip 1-4 tuşlarıyla veya doğrudan şeride dokunarak paketleri yetiştir!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">DESTEK ALAN ÖĞRENCİ</span>
+            <strong id="m7GoHelped" class="stat-value">0 / 40</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">EĞİTİM PUANI</span>
+            <strong id="m7GoScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">AŞILAN ENGEL</span>
+            <strong id="m7GoBarriers" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">EN YÜKSEK KOMBO</span>
+            <strong id="m7GoCombo" class="stat-value">x0</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="m7RetryBtn" class="primary-btn" type="button">Tekrar Dene (Space)</button>
+          <button id="m7HubGoBtn" class="secondary-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7 Victory (Gençlik ve Eğitim Beratı!) -->
+    <section id="m7VictoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">📚</div>
+              <div class="diploma-republic">BÜYÜK YOLCULUK · 7. AŞAMA</div>
+              <h2 class="diploma-uni">GENÇLİK VE EĞİTİM BERATI</h2>
+              <div class="diploma-faculty">BURS · YURT · ÜCRETSİZ ULAŞIM · KÜTÜPHANE DESTEĞİ</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Üniversite gençliğinin geleceğine omuz vererek engelleri aşan</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                40 öğrenciye burs, yurt, ulaşım ve kitap desteğini ulaştırarak Gençlik ve Eğitim Beratı almaya hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>EĞİTİM PUANI</span>
+                <strong id="m7VicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>ÖĞRENCİ</span>
+                <strong id="m7VicHelped">40 Öğrenci</strong>
+              </div>
+              <div class="d-metric">
+                <span>AŞILAN ENGEL</span>
+                <strong id="m7VicBarriers">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>DERECE</span>
+                <strong id="m7VicRank">Gençliğin Umudu</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">Üniversite Öğrenci Konseyi</div>
+                <span class="sig-sub">Kampüs &amp; Yurtlar</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>GENÇLİK</span>
+                  <strong>KAZANDI</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Eğitim Destek Merkezi</div>
+                <span class="sig-sub">40 / 40 Destek Tamam</span>
+              </div>
+            </div>
+
+            <div id="m7ApprovedStamp" class="approved-stamp">GENÇLİK · KAZANDI</div>
+          </div>
+        </div>
+
+        <div id="m7NextUnlockBanner" class="next-unlock-banner hidden">
+          <span class="unlock-icon">🔓</span>
+          <div class="unlock-copy">
+            <strong>SONRAKİ GÖREV AÇILDI</strong>
+            <span id="m7NextUnlockTitle">8. Görev: Canlı Yayın &amp; Tartışma Arenası</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="m7HubVictoryBtn" class="primary-btn" type="button">Yolculuk Haritasına Dön →</button>
+          <button id="m7PlayAgainBtn" class="secondary-btn" type="button">Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 8: CANLI YAYIN & TARTIŞMA ARENASI ==================== -->
+    <header id="m8Hud" class="hud m8-hud hidden">
+      <div class="hud-left m2-vitals-card">
+        <div class="vital-item m8-trust-box">
+          <div class="vital-top">
+            <span>KAMUOYU GÜVENİ</span>
+            <strong id="m8TrustVal">%56</strong>
+          </div>
+          <div class="vital-track">
+            <div id="m8TrustBar" class="vital-fill fill-health" style="width: 56%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="m8RoundLabel" class="stage-name">1. TUR · CANLI YAYIN</span>
+            <span id="m8QLabel" class="distance-readout">0 / 22 SORU</span>
+          </div>
+          <div class="progress-track">
+            <div id="m8ProgressFill" class="progress-fill"></div>
+            <div class="gate-marker" title="Halkın Güveni Stüdyo Kupası">🎙️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">YAYIN PUANI</span>
+            <span id="m8ScoreVal" class="score-num">0</span>
+          </div>
+          <div id="m8ComboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="m8MuteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="m8PauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="m8ControlsBar" class="controls-bar m2-controls-bar hidden">
+      <div class="touch-controls m8-action-row">
+        <button id="m8Btn0" class="touch-btn m2-act-btn pad-gold" type="button">💰 [1] EKONOMİ</button>
+        <button id="m8Btn1" class="touch-btn m2-act-btn pad-green" type="button">🎓 [2] EĞİTİM</button>
+        <button id="m8Btn2" class="touch-btn m2-act-btn pad-blue" type="button">⚖️ [3] ADALET</button>
+        <button id="m8Btn3" class="touch-btn m2-act-btn pad-rose" type="button">🚇 [4] ALTYAPI</button>
+        <button id="m8BtnBlock" class="touch-btn touch-btn-slap m2-act-btn" type="button">🛡️ [SPC] BLOK</button>
+      </div>
+    </div>
+
+    <!-- Chapter 8 Briefing -->
+    <section id="m8StartOverlay" class="overlay hidden">
+      <div class="modal-card start-card">
+        <div class="briefing-topbar">
+          <button id="m8BackToHubBtn" class="back-pill-btn" type="button">← Yolculuk Haritası</button>
+          <div class="crest-badge">
+            <span class="crest-icon">🎙️</span>
+            <span>8. GÖREV · ULUSAL TV CANLI YAYINI</span>
+          </div>
+        </div>
+        <h1 class="game-title">CANLI YAYIN ARENASI</h1>
+        <p class="game-subtitle">
+          Milyonlar ekran başında! Panelden gelen sorular Altın Yanıt Bölgesine ulaştığında doğru proje kartıyla
+          <strong>"NET CEVAP!"</strong> ver; söz kesme ve yanıltıcı alt bantları <strong>[SPACE]</strong> ile bloke edip Kamuoyu Güvenini %75+ yap!
+        </p>
+
+        <div class="controls-grid m2-ctrl-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>1</kbd> <kbd>2</kbd></div>
+            <div class="ctrl-desc"><strong>💰 Ekonomi &amp; 🎓 Eğitim</strong><span>İlgili soruya tam zamanında proje kartı at</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>3</kbd> <kbd>4</kbd></div>
+            <div class="ctrl-desc"><strong>⚖️ Adalet &amp; 🚇 Altyapı</strong><span>Kanıtlı yanıtla kritik güven puanı kazan</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>SPACE</kbd> <kbd>🛡️ BLOK</kbd></div>
+            <div class="ctrl-desc"><strong>Söz Kesme Bloku</strong><span>Kırmızı söz kesme &amp; KJ ataklarını savuştur</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>HEDEF: %75+</kbd></div>
+            <div class="ctrl-desc"><strong>Kamuoyu Güveni</strong><span>3 tur sonunda ekranların kazananı ol!</span></div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="m8StartBtn" class="primary-btn" type="button">
+            <span>CANLI YAYINA BAĞLAN</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="m8BestStrip" class="best-strip hidden">
+            En Yüksek Yayın Puanı: <strong id="m8BestScoreVal">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 8 Pause -->
+    <section id="m8PauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">8. GÖREV · REKLAM ARASI</div>
+        <h2 class="modal-title">Yayın Duraklatıldı</h2>
+        <p class="modal-desc">Kameralar hazır, canlı yayına geri dönmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="m8ResumeBtn" class="primary-btn" type="button">Yayına Dön</button>
+          <button id="m8RestartPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="m8HubPauseBtn" class="ghost-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 8 Game Over -->
+    <section id="m8GameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="m8FailStamp">YAYIN ZORLANDI</div>
+        <div class="eyebrow-tag danger">GÜVEN İBRESİ YETERSİZ</div>
+        <h2 class="modal-title">Tekrar Canlı Yayına!</h2>
+        <p id="m8GoReason" class="modal-desc">Altın bölgede doğru proje kartını seçerek ve söz kesmeleri bloke ederek %75+ güven yakala!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">KAMUOYU GÜVENİ</span>
+            <strong id="m8GoTrust" class="stat-value">%0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">YAYIN PUANI</span>
+            <strong id="m8GoScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">NET CEVAP</span>
+            <strong id="m8GoCrits" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BLOKLANAN ATAK</span>
+            <strong id="m8GoBlocks" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="m8RetryBtn" class="primary-btn" type="button">Tekrar Dene (Space)</button>
+          <button id="m8HubGoBtn" class="secondary-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 8 Victory (Halkın Güveni Stüdyo Kupası!) -->
+    <section id="m8VictoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">🎙️</div>
+              <div class="diploma-republic">BÜYÜK YOLCULUK · 8. AŞAMA</div>
+              <h2 class="diploma-uni">HALKIN GÜVENİ STÜDYO KUPASI</h2>
+              <div class="diploma-faculty">ULUSAL CANLI YAYIN MÜNAZARASI · KAMUOYU GÜVEN BELGESİ</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Milyonların izlediği canlı yayında sakin, şeffaf ve net projelerle öne çıkan</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                Tüm zorlu soruları ve söz kesme hamlelerini üstün başarıyla yanıtlayarak seçim gecesi sandık nöbetine geçmeye hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>YAYIN PUANI</span>
+                <strong id="m8VicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>GÜVEN İBRESİ</span>
+                <strong id="m8VicTrust">%100</strong>
+              </div>
+              <div class="d-metric">
+                <span>KRİTİK</span>
+                <strong id="m8VicCrits">0 Net Cevap</strong>
+              </div>
+              <div class="d-metric">
+                <span>DERECE</span>
+                <strong id="m8VicRank">Ekranların Kazananı</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">Ulusal Yayın Kurulu</div>
+                <span class="sig-sub">Canlı Stüdyo Kaydı</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>NET</span>
+                  <strong>CEVAP</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Kamuoyu Ölçüm Merkezi</div>
+                <span class="sig-sub">3 / 3 Tur Tamam</span>
+              </div>
+            </div>
+
+            <div id="m8ApprovedStamp" class="approved-stamp">YAYININ · KAZANANI</div>
+          </div>
+        </div>
+
+        <div id="m8NextUnlockBanner" class="next-unlock-banner hidden">
+          <span class="unlock-icon">🔓</span>
+          <div class="unlock-copy">
+            <strong>SONRAKİ GÖREV AÇILDI</strong>
+            <span id="m8NextUnlockTitle">9. Görev: Sandık Başında Nöbet</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="m8HubVictoryBtn" class="primary-btn" type="button">Yolculuk Haritasına Dön →</button>
+          <button id="m8PlayAgainBtn" class="secondary-btn" type="button">Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 9: SANDIK BAŞINDA NÖBET ==================== -->
+    <header id="m9Hud" class="hud m9-hud hidden">
+      <div class="hud-left m2-vitals-card">
+        <div class="vital-item">
+          <div class="vital-top">
+            <span>GÜVENLİK</span>
+            <strong id="m9SecVal">%88</strong>
+          </div>
+          <div class="vital-track">
+            <div id="m9SecBar" class="vital-fill fill-health" style="width: 88%"></div>
+          </div>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-col">
+          <span class="hud-label">CANLI OY</span>
+          <strong id="m9VoteVal" class="gpa-num">%49.4</strong>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="m9PhaseLabel" class="stage-name">9. GÖREV · SEÇİM GECESİ</span>
+            <span id="m9CountLabel" class="distance-readout">%0 AÇILDI</span>
+          </div>
+          <div class="progress-track">
+            <div id="m9ProgressFill" class="progress-fill"></div>
+            <div class="gate-marker" title="YSK Resmi Mazbatası">🗳️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">NÖBET PUANI</span>
+            <span id="m9ScoreVal" class="score-num">0</span>
+          </div>
+          <div id="m9ComboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="m9MuteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="m9PauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="m9ControlsBar" class="controls-bar m2-controls-bar hidden">
+      <div class="touch-controls m9-region-row">
+        <button id="m9RegBtn0" class="touch-btn m9-reg-btn" type="button">1 İST</button>
+        <button id="m9RegBtn1" class="touch-btn m9-reg-btn" type="button">2 İZM</button>
+        <button id="m9RegBtn2" class="touch-btn m9-reg-btn" type="button">3 ANK</button>
+        <button id="m9RegBtn3" class="touch-btn m9-reg-btn" type="button">4 TRB</button>
+        <button id="m9RegBtn4" class="touch-btn m9-reg-btn" type="button">5 ADN</button>
+        <button id="m9RegBtn5" class="touch-btn m9-reg-btn" type="button">6 DYR</button>
+        <button id="m9RegBtn6" class="touch-btn m9-reg-btn" type="button">7 VAN</button>
+      </div>
+    </div>
+
+    <!-- Chapter 9 Briefing -->
+    <section id="m9StartOverlay" class="overlay hidden">
+      <div class="modal-card start-card">
+        <div class="briefing-topbar">
+          <button id="m9BackToHubBtn" class="back-pill-btn" type="button">← Yolculuk Haritası</button>
+          <div class="crest-badge">
+            <span class="crest-icon">🗳️</span>
+            <span>9. GÖREV · SEÇİM KOORDİNASYON MERKEZİ</span>
+          </div>
+        </div>
+        <h1 class="game-title">SANDIK BAŞINDA NÖBET</h1>
+        <p class="game-subtitle">
+          Seçim akşamı geldi! Işıklı Türkiye haritasındaki 7 bölgeden gelen ıslak imzalı tutanakları topla,
+          elektrik kesintilerini ve yeniden sayım itirazlarını anında çözerek sandıkların %100'ünü koru!
+        </p>
+
+        <div class="controls-grid m2-ctrl-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>✉️ YEŞİL ZARF</kbd></div>
+            <div class="ctrl-desc"><strong>Islak İmzalı Tutanak</strong><span>Tıkla veya bölge tuşuna bas · Sayımı ilerlet</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>⚡ KIRMIZI ŞİMŞEK</kbd></div>
+            <div class="ctrl-desc"><strong>Elektrik Kesintisi</strong><span>Hızla jeneratör &amp; müşahit gönder!</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>⚠️ SARI ÜNLEM</kbd></div>
+            <div class="ctrl-desc"><strong>Yeniden Sayım</strong><span>İtiraz ekibini yönlendirip oyları koru</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>1-7</kbd> <kbd>SPACE</kbd> <kbd>HARİTAYA TIK</kbd></div>
+            <div class="ctrl-desc"><strong>Hızlı Müdahale</strong><span>Haritaya dokun, 1-7 veya Space kullan</span></div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="m9StartBtn" class="primary-btn" type="button">
+            <span>SANDIK NÖBETİNE BAŞLA</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="m9BestStrip" class="best-strip hidden">
+            En Yüksek Nöbet Puanı: <strong id="m9BestScoreVal">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 9 Pause -->
+    <section id="m9PauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">9. GÖREV DURAKLATILDI</div>
+        <h2 class="modal-title">Koordinasyon Molası</h2>
+        <p class="modal-desc">Sandıklar sayılmaya devam ediyor, nöbete dönmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="m9ResumeBtn" class="primary-btn" type="button">Nöbete Dön</button>
+          <button id="m9RestartPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="m9HubPauseBtn" class="ghost-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 9 Game Over -->
+    <section id="m9GameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="m9FailStamp">VERİ AKIŞI KOPTU</div>
+        <div class="eyebrow-tag danger">SANDIK GÜVENLİĞİ DÜŞTÜ</div>
+        <h2 class="modal-title">Nöbeti Tekrar Devral!</h2>
+        <p id="m9GoReason" class="modal-desc">Kesintilere ve tutanaklara hızla tıklayarak veya 1-7 / Space tuşlarıyla yetiş!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">AÇILAN SANDIK</span>
+            <strong id="m9GoCount" class="stat-value">%0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">NÖBET PUANI</span>
+            <strong id="m9GoScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ISLAK TUTANAK</span>
+            <strong id="m9GoTallies" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ÇÖZÜLEN KRİZ</span>
+            <strong id="m9GoCrises" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="m9RetryBtn" class="primary-btn" type="button">Tekrar Nöbete Geç (Space)</button>
+          <button id="m9HubGoBtn" class="secondary-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 9 Victory (YSK Resmi Mazbatası!) -->
+    <section id="m9VictoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">🗳️</div>
+              <div class="diploma-republic">TÜRKİYE CUMHURİYETİ · 9. AŞAMA</div>
+              <h2 class="diploma-uni">YSK RESMİ SEÇİM MAZBATASI</h2>
+              <div class="diploma-faculty">YÜKSEK SEÇİM KURULU · KESİN SONUÇ VE ONAY BELGESİ</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Ülkenin yedi bölgesindeki tüm sandıklara sahip çıkarak seçimi önde tamamlayan</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                Islak imzalı tutanakların %100'ünü güvenle onaylatarak Büyük Final Cumhurbaşkanlığı yürüyüşüne hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>NÖBET PUANI</span>
+                <strong id="m9VicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>OY ORANI</span>
+                <strong id="m9VicVote">%54.8</strong>
+              </div>
+              <div class="d-metric">
+                <span>TUTANAK</span>
+                <strong id="m9VicTallies">0 Tutanak</strong>
+              </div>
+              <div class="d-metric">
+                <span>DERECE</span>
+                <strong id="m9VicRank">Sandık Muhafızı</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">Seçim Koordinasyon Merkezi</div>
+                <span class="sig-sub">7 Bölge · 81 İl</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>%100</span>
+                  <strong>ONAYLI</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Yüksek Seçim Kurulu</div>
+                <span class="sig-sub">Mazbata Onayı</span>
+              </div>
+            </div>
+
+            <div id="m9ApprovedStamp" class="approved-stamp">SEÇİM · KAZANILDI</div>
+          </div>
+        </div>
+
+        <div id="m9NextUnlockBanner" class="next-unlock-banner hidden">
+          <span class="unlock-icon">🔓</span>
+          <div class="unlock-copy">
+            <strong>BÜYÜK FİNAL AÇILDI!</strong>
+            <span id="m9NextUnlockTitle">10. Görev: Büyük Final: Cumhurbaşkanlığı</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="m9HubVictoryBtn" class="primary-btn" type="button">Yolculuk Haritasına Dön →</button>
+          <button id="m9PlayAgainBtn" class="secondary-btn" type="button">Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 10 (GRAND FINALE): CUMHURBAŞKANLIĞI ==================== -->
+    <header id="m10Hud" class="hud m10-hud hidden">
+      <div class="hud-left m3-left-stack">
+        <div class="hud-card integrity-card" title="Final Hakkı">
+          <span class="hud-label">FİNAL HAKKI</span>
+          <div id="m10Hearts" class="seals-row">
+            <span class="seal active" aria-label="Hak 1"></span>
+            <span class="seal active" aria-label="Hak 2"></span>
+            <span class="seal active" aria-label="Hak 3"></span>
+          </div>
+        </div>
+        <div class="m2-vitals-card m3-gauges">
+          <div class="vital-item">
+            <div class="vital-top">
+              <span>DALGA</span>
+              <strong id="m10WaveVal">%40</strong>
+            </div>
+            <div class="vital-track">
+              <div id="m10WaveBar" class="vital-fill fill-moral" style="width: 40%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="m10ShieldBadge" class="m10-shield-pill is-on">🎓 KALKAN AKTİF</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span id="m10StageLabel" class="stage-name">BÜYÜK FİNAL · ANKARA BULVARI</span>
+            <span id="m10DistanceLabel" class="distance-readout">0 / 1500 m</span>
+          </div>
+          <div class="progress-track">
+            <div id="m10ProgressFill" class="progress-fill"></div>
+            <div id="m10Marker" class="runner-marker"></div>
+            <div class="gate-marker" title="TBMM &amp; Cumhurbaşkanlığı Köşkü">🇹🇷</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card score-card">
+          <div class="score-col">
+            <span class="hud-label">FİNAL PUANI</span>
+            <span id="m10ScoreVal" class="score-num">0</span>
+          </div>
+          <div id="m10ComboBadge" class="combo-badge hidden">x2</div>
+        </div>
+        <div class="hud-actions">
+          <button id="m10MuteBtn" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          <button id="m10PauseBtn" class="icon-btn" type="button" title="Duraklat (P / Esc)" aria-label="Duraklat">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="m10ControlsBar" class="controls-bar m2-controls-bar hidden">
+      <div class="touch-controls m2-action-row">
+        <button id="m10BtnSlide" class="touch-btn m2-act-btn" type="button">↓ KAY</button>
+        <button id="m10BtnJump" class="touch-btn m2-act-btn" type="button">↑ ZIPLA</button>
+        <button id="m10BtnSlap" class="touch-btn touch-btn-slap m2-act-btn" type="button">✋ TOKAT</button>
+        <button id="m10BtnWave" class="touch-btn m2-act-btn m3-turbo-btn" type="button">⚡ DALGA</button>
+      </div>
+    </div>
+
+    <!-- Chapter 10 Interactive Oath Ceremony Overlay -->
+    <section id="m10OathOverlay" class="overlay hidden">
+      <div class="modal-card oath-card">
+        <div class="crest-badge">
+          <span class="crest-icon">🇹🇷</span>
+          <span id="m10OathEyebrow">TBMM GENEL KURULU · YEMİN TÖRENİ (1 / 3)</span>
+        </div>
+        <h2 class="game-title oath-title">CUMHURBAŞKANLIĞI YEMİNİ</h2>
+        <p id="m10OathLine" class="oath-quote">
+          “Devletin varlığı ve bağımsızlığını, vatanın ve milletin bölünmez bütünlüğünü koruyacağıma...”
+        </p>
+        <button id="m10OathBtn" class="primary-btn" type="button">✋ YEMİN ET · DEVAM (1/3)</button>
+      </div>
+    </section>
+
+    <!-- Chapter 10 Briefing -->
+    <section id="m10StartOverlay" class="overlay hidden">
+      <div class="modal-card start-card">
+        <div class="briefing-topbar">
+          <button id="m10BackToHubBtn" class="back-pill-btn" type="button">← Yolculuk Haritası</button>
+          <div class="crest-badge">
+            <span class="crest-icon">🇹🇷</span>
+            <span>10. GÖREV · BÜYÜK FİNAL · ANKARA</span>
+          </div>
+        </div>
+        <h1 class="game-title">CUMHURBAŞKANLIĞI FİNALİ</h1>
+        <p class="game-subtitle">
+          Beyazıt'ta başlayan büyük yolculuk Ankara'da taçlanıyor! Arkanda büyüyen halk korteji,
+          <strong>🎓 Diploma Kalkanı</strong> ve <strong>⚡ Halk Dalgası</strong> ile son 1500 metreyi aş ve TBMM'de Cumhurbaşkanlığı yeminini et!
+        </p>
+
+        <div class="controls-grid m2-ctrl-grid">
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>SPACE</kbd> <kbd>↑</kbd></div>
+            <div class="ctrl-desc"><strong>Zıpla &amp; Çift Zıpla</strong><span>Son barikat ve engelleri aş</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>↓</kbd> <kbd>S</kbd></div>
+            <div class="ctrl-desc"><strong>Eğil &amp; Kay</strong><span>Uçan son itiraz damgalarından sıyrıl</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>F</kbd> <kbd>→</kbd> <kbd>TIK</kbd></div>
+            <div class="ctrl-desc"><strong>Zafer Tokadı</strong><span>Son engelleyicileri savur · Dalga doldur</span></div>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-keys"><kbd>E</kbd> <kbd>⚡ DALGA</kbd></div>
+            <div class="ctrl-desc"><strong>Halk Dalgası (x4)</strong><span>%100 dolunca tüm engelleri yarıp geç!</span></div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <button id="m10StartBtn" class="primary-btn" type="button">
+            <span>BÜYÜK FİNAL YÜRÜYÜŞÜNE BAŞLA</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <div id="m10BestStrip" class="best-strip hidden">
+            En Yüksek Final Puanı: <strong id="m10BestScoreVal">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 10 Pause -->
+    <section id="m10PauseOverlay" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow-tag">10. GÖREV · BÜYÜK FİNAL DURAKLATILDI</div>
+        <h2 class="modal-title">Ankara Bekliyor</h2>
+        <p class="modal-desc">TBMM ve Çankaya kapısı önünde — büyük yürüyüşe devam etmeye hazır mısın?</p>
+        <div class="btn-row">
+          <button id="m10ResumeBtn" class="primary-btn" type="button">Devam Et</button>
+          <button id="m10RestartPauseBtn" class="secondary-btn" type="button">Baştan Başla</button>
+          <button id="m10HubPauseBtn" class="ghost-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 10 Game Over -->
+    <section id="m10GameOverOverlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="cancel-stamp" id="m10FailStamp">FİNAL YARIM KALDI</div>
+        <div class="eyebrow-tag danger">ÇANKAYA KAPISI ÇOK YAKINDI</div>
+        <h2 class="modal-title">Bir Hamle Daha!</h2>
+        <p id="m10GoReason" class="modal-desc">Diploma Kalkanını ve %100 dolan Halk Dalgasını kullanarak 1500 metreyi tamamla!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">KAT EDİLEN MESAFE</span>
+            <strong id="m10GoDistance" class="stat-value">0 / 1500 m</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">FİNAL PUANI</span>
+            <strong id="m10GoScore" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ZAFER TOKADI</span>
+            <strong id="m10GoSlaps" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">EN YÜKSEK KOMBO</span>
+            <strong id="m10GoCombo" class="stat-value">x0</strong>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="m10RetryBtn" class="primary-btn" type="button">Tekrar Koş (Space)</button>
+          <button id="m10HubGoBtn" class="secondary-btn" type="button">Yolculuk Haritası</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 10 GRAND VICTORY (T.C. CUMHURBAŞKANLIĞI MAZBATASI!) -->
+    <section id="m10VictoryOverlay" class="overlay hidden">
+      <div class="diploma-frame">
+        <div class="diploma-border-outer presidency-border">
+          <div class="diploma-border-inner">
+            <div class="diploma-header">
+              <div class="diploma-emblem">🇹🇷</div>
+              <div class="diploma-republic">TÜRKİYE CUMHURİYETİ · BÜYÜK YOLCULUK ZAFERİ</div>
+              <h2 class="diploma-uni">CUMHURBAŞKANLIĞI MAZBATASI</h2>
+              <div class="diploma-faculty">TBMM YEMİN TÖRENİ · BEYAZIT'TAN ÇANKAYA'YA TARİHİ ZAFER</div>
+            </div>
+
+            <div class="diploma-body">
+              <p class="diploma-lead">Diplomadan sandık nöbetine kadar 10 aşamalık büyük yolculuğu halkla birlikte tamamlayan</p>
+              <div class="diploma-recipient">Ekrem İmamoğlu</div>
+              <p class="diploma-statement">
+                TBMM Genel Kurulu önünde yeminini ederek Türkiye Cumhuriyeti Cumhurbaşkanlığı görevine başlamaya hak kazanmıştır.
+              </p>
+            </div>
+
+            <div class="diploma-metrics">
+              <div class="d-metric">
+                <span>FİNAL PUANI</span>
+                <strong id="m10VicScore">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>KAMPANYA TOPLAMI</span>
+                <strong id="m10VicCampaignTotal">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>ZAFER TOKADI</span>
+                <strong id="m10VicSlaps">0</strong>
+              </div>
+              <div class="d-metric">
+                <span>YOLCULUK</span>
+                <strong id="m10VicCompleted">10 / 10 Görev</strong>
+              </div>
+            </div>
+
+            <div class="diploma-footer">
+              <div class="signature-block">
+                <div class="sig-line">TBMM Başkanlığı</div>
+                <span class="sig-sub">Ankara · Türkiye</span>
+              </div>
+
+              <div class="gold-seal" aria-hidden="true">
+                <div class="gold-seal-inner">
+                  <span>T.C.</span>
+                  <strong>BAŞKAN</strong>
+                </div>
+              </div>
+
+              <div class="signature-block">
+                <div class="sig-line">Yüksek Seçim Kurulu</div>
+                <span class="sig-sub">Ünvan: Cumhurbaşkanı</span>
+              </div>
+            </div>
+
+            <div id="m10ApprovedStamp" class="approved-stamp">CUMHURBAŞKANI · YEMİN TAMAMLANDI</div>
+          </div>
+        </div>
+
+        <div class="next-unlock-banner presidency-banner">
+          <span class="unlock-icon">🏆</span>
+          <div class="unlock-copy">
+            <strong>BÜYÜK YOLCULUK TAMAMLANDI!</strong>
+            <span>Yeni Ünvan Kazanıldı: TÜRKİYE CUMHURİYETİ CUMHURBAŞKANI 🇹🇷</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="m10HubVictoryBtn" class="primary-btn" type="button">Yolculuk Haritasına Dön →</button>
+          <button id="m10PlayAgainBtn" class="secondary-btn" type="button">Büyük Finali Tekrar Oyna</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="js/audio.js"></script>
@@ -1318,6 +2474,11 @@
   <script src="js/missions/m03_bus_tour.js"></script>
   <script src="js/missions/m04_mosque_row.js"></script>
   <script src="js/missions/m05_dance.js"></script>
+  <script src="js/missions/m06_retirees.js"></script>
+  <script src="js/missions/m07_students.js"></script>
+  <script src="js/missions/m08_tv_debate.js"></script>
+  <script src="js/missions/m09_ballot_watch.js"></script>
+  <script src="js/missions/m10_presidency_finale.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

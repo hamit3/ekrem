@@ -53,6 +53,21 @@
       this.mission5 = window.DanceArenaGame
         ? new window.DanceArenaGame(this.canvas, this.audio, this.hub, () => this.showHub())
         : null;
+      this.mission6 = window.RetireesAidGame
+        ? new window.RetireesAidGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission7 = window.StudentsAidGame
+        ? new window.StudentsAidGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission8 = window.TvDebateGame
+        ? new window.TvDebateGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission9 = window.BallotWatchGame
+        ? new window.BallotWatchGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission10 = window.PresidencyFinaleGame
+        ? new window.PresidencyFinaleGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
 
       this.ui = {
         hud: document.getElementById('hud'),
@@ -123,6 +138,11 @@
           if (this.mission3) this.mission3.unmount();
           if (this.mission4) this.mission4.unmount();
           if (this.mission5) this.mission5.unmount();
+          if (this.mission6) this.mission6.unmount();
+          if (this.mission7) this.mission7.unmount();
+          if (this.mission8) this.mission8.unmount();
+          if (this.mission9) this.mission9.unmount();
+          if (this.mission10) this.mission10.unmount();
 
           if (mission.id === 'diploma-kosusu') {
             this.suspended = false;
@@ -152,6 +172,36 @@
             this.ui.hud.classList.add('hidden');
             this.ui.controlsBar.classList.add('hidden');
             this.mission5.openBriefing();
+          } else if (mission.id === 'emeklilere-yardim' && this.mission6) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission6.openBriefing();
+          } else if (mission.id === 'ogrencilere-yardim' && this.mission7) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission7.openBriefing();
+          } else if (mission.id === 'canli-yayin-tartismasi' && this.mission8) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission8.openBriefing();
+          } else if (mission.id === 'sandik-nobeti' && this.mission9) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission9.openBriefing();
+          } else if (mission.id === 'cumhurbaskanligi-finali' && this.mission10) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission10.openBriefing();
           }
         };
         this.hub.openHub();
@@ -430,6 +480,11 @@
       if (this.mission3) this.mission3.unmount();
       if (this.mission4) this.mission4.unmount();
       if (this.mission5) this.mission5.unmount();
+      if (this.mission6) this.mission6.unmount();
+      if (this.mission7) this.mission7.unmount();
+      if (this.mission8) this.mission8.unmount();
+      if (this.mission9) this.mission9.unmount();
+      if (this.mission10) this.mission10.unmount();
       this.suspended = false;
       this.renderer.resize();
       this._hideAllOverlays();

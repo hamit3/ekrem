@@ -21,6 +21,7 @@
       id: 'diploma-kosusu',
       order: 1,
       icon: '🎓',
+      shortTitle: 'Diploma',
       title: 'Diploma Koşusu',
       subtitle: 'Beyazıt Yolu · Sınav puanlarını topla, engellerden kaç, tokat at ve diplomanı al.',
       location: 'İstanbul · Beyazıt',
@@ -37,6 +38,7 @@
       id: 'hapishanede-ayakta-kal',
       order: 2,
       icon: '🏛️',
+      shortTitle: 'Hapishane',
       title: 'Hapishanede Ayakta Kal',
       subtitle: 'Zorlu süreçte moralini, sağlığını ve halkla bağını koruyarak 30 gün dimdik dur.',
       location: 'Silivri · Koğuş & Avlu',
@@ -53,6 +55,7 @@
       id: 'turkiye-turu-otobusu',
       order: 3,
       icon: '🚌',
+      shortTitle: 'Türkiye Turu',
       title: 'Seçim Otobüsüyle Türkiye Turu',
       subtitle: 'Anadolu yollarında engelleri aş, 7 bölgede meydanlara ulaş ve halkı selamla.',
       location: '81 İl · Anadolu Otoyolu',
@@ -69,6 +72,7 @@
       id: 'camide-saf-tut',
       order: 4,
       icon: '🕌',
+      shortTitle: 'Cami Safı',
       title: 'Camide Saf Tut',
       subtitle: 'Cemaatle omuz omuza hizalan, kusursuz uyumla saf tut ve avluda selamlaş.',
       location: 'Tarihi Selatin Camii',
@@ -85,6 +89,7 @@
       id: 'dans-arenasi',
       order: 5,
       icon: '🕺',
+      shortTitle: 'Dans',
       title: 'Dans Etme Oyunu',
       subtitle: 'Zeybekten halaya, Karadeniz horonuna kadar ritmi yakala ve meydanı coştur.',
       location: 'Trabzon · İzmir · Anadolu',
@@ -101,12 +106,13 @@
       id: 'emeklilere-yardim',
       order: 6,
       icon: '🤝',
+      shortTitle: 'Emekliler',
       title: 'Emeklilere Yardım Et',
       subtitle: 'Halk pazarında ve Kent Lokantası’nda emeklilere hızlıca destek paketleri ulaştır.',
       location: 'Halk Pazarı & Kent Lokantası',
       genre: 'Hızlı Destek Yönetimi',
       reward: 'Emekli Dayanışma Madalyası',
-      playable: false,
+      playable: true,
       specHighlights: [
         'Pazar çantası, fatura desteği, sıcak yemek ve ikramiyeyi doğru eşleştir.',
         'Hatasız teslimatlarla Dayanışma Zinciri kombosunu büyüt.',
@@ -117,12 +123,13 @@
       id: 'ogrencilere-yardim',
       order: 7,
       icon: '📚',
+      shortTitle: 'Öğrenciler',
       title: 'Öğrencilere Yardım Et',
       subtitle: 'Gençlere burs, yurt anahtarı, ulaşım kartı ve ders kitaplarını hızla yetiştir.',
       location: 'Üniversite Kampüsü & Yurtlar',
       genre: 'Şeritli Dağıtım Aksiyonu',
       reward: 'Gençlik ve Eğitim Beratı',
-      playable: false,
+      playable: true,
       specHighlights: [
         '4 kampüs şeridinde ilerleyen öğrencilerin ihtiyaçlarına göre paket fırlat.',
         'Yüksek kira ve kontenjan engellerini seri manevralarla aş.',
@@ -133,12 +140,13 @@
       id: 'canli-yayin-tartismasi',
       order: 8,
       icon: '🎙️',
+      shortTitle: 'Canlı Yayın',
       title: 'Canlı Yayın & Tartışma Arenası',
       subtitle: 'Büyük TV yayınında zor sorulara ve söz kesmelere net projelerle karşılık ver.',
       location: 'Ulusal TV Stüdyosu',
       genre: 'Taktiksel Argüman Düellosu',
       reward: 'Halkın Güveni Stüdyo Kupası',
-      playable: false,
+      playable: true,
       specHighlights: [
         'Ekonomi, eğitim ve adalet sorularına doğru kanıt kartıyla yanıt ver.',
         'Söz kesme ve yanıltıcı alt bant hamlelerini zamanlamayla bloke et.',
@@ -149,12 +157,13 @@
       id: 'sandik-nobeti',
       order: 9,
       icon: '🗳️',
+      shortTitle: 'Sandık',
       title: 'Sandık Başında Nöbet',
       subtitle: 'Seçim gecesi 7 bölgeden ıslak imzalı tutanakları topla, kesintileri anında çöz.',
       location: 'Seçim Koordinasyon Merkezi',
       genre: 'Stratejik Harita Savunması',
       reward: 'YSK Resmi Mazbatası',
-      playable: false,
+      playable: true,
       specHighlights: [
         'Türkiye haritası üzerinde illerden gelen ıslak imzalı tutanakları topla.',
         'Elektrik kesintisi ve veri aksaklıklarına anında müşahit yönlendir.',
@@ -165,12 +174,13 @@
       id: 'cumhurbaskanligi-finali',
       order: 10,
       icon: '🇹🇷',
+      shortTitle: 'Final',
       title: 'Büyük Final: Cumhurbaşkanlığı',
       subtitle: 'Tüm yolculuğun zirvesi! Halk kortejiyle Ankara’ya yürü ve yemin törenine ulaş.',
       location: 'Ankara · TBMM & Köşk',
       genre: 'Epik Final Koşusu & Tören',
       reward: 'T.C. Cumhurbaşkanlığı Mazbatası',
-      playable: false,
+      playable: true,
       specHighlights: [
         'Önceki 9 görevden kazandığın destek güçleriyle son büyük engelleri aş.',
         'Arkanda büyüyen halk korteji ve konfetilerle Ankara finaline koş.',
@@ -410,78 +420,50 @@
       const pct = Math.round((completedCount / totalCount) * 100);
 
       if (this.els.rankBadge) this.els.rankBadge.textContent = this.store.getCurrentRank();
-      if (this.els.progressText) this.els.progressText.textContent = `${completedCount} / ${totalCount} GÖREV`;
+      if (this.els.progressText) this.els.progressText.textContent = `${completedCount} / ${totalCount}`;
       if (this.els.progressFill) this.els.progressFill.style.width = `${pct}%`;
       if (this.els.totalScore) {
         this.els.totalScore.textContent = this.store.data.totalScore.toLocaleString('tr-TR');
       }
 
-      // Hero CTA button
+      // Hero CTA button (crisp game start CTA!)
       const primary = this._getPrimaryMission();
       this._activeHeroMission = primary;
       if (this.els.heroCtaText) {
-        if (primary.playable) {
-          const verb = this.store.isCompleted(primary.id) ? 'TEKRAR OYNA' : 'GÖREVE BAŞLA';
-          this.els.heroCtaText.textContent = `${primary.order}. GÖREV · ${primary.title.toUpperCase()} (${verb})`;
-        } else {
-          this.els.heroCtaText.textContent = `${primary.order}. GÖREV AÇILDI · ${primary.title.toUpperCase()} (İNCELE)`;
-        }
+        this.els.heroCtaText.textContent = `OYNA · ${primary.order}. ${(primary.shortTitle || primary.title).toUpperCase()}`;
       }
 
-      // Render 10-stage journey cards
+      // Render visual 10-stage icon tiles (minimal text!)
       if (!this.els.missionList) return;
       this.els.missionList.innerHTML = '';
 
       CAMPAIGN_MISSIONS.forEach((mission) => {
         const unlocked = this.store.isUnlocked(mission);
         const completed = this.store.isCompleted(mission.id);
-        const best = this.store.getBestScore(mission.id);
 
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'mission-card';
-        if (completed) card.classList.add('is-completed');
-        else if (unlocked && mission.playable) card.classList.add('is-active');
-        else if (unlocked) card.classList.add('is-unlocked-soon');
-        else card.classList.add('is-locked');
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'stage-tile';
+        tile.title = `${mission.order}. ${mission.title}`;
+        if (completed) tile.classList.add('is-completed');
+        else if (unlocked && mission.playable) tile.classList.add('is-active');
+        else tile.classList.add('is-locked');
 
-        let statusHtml = '';
-        if (completed) {
-          statusHtml = `<span class="m-badge badge-done">✓ TAMAMLANDI</span>`;
-        } else if (unlocked && mission.playable) {
-          statusHtml = `<span class="m-badge badge-play">▶ OYNA</span>`;
-        } else if (unlocked) {
-          statusHtml = `<span class="m-badge badge-soon">🔓 AÇILDI · YAKINDA</span>`;
-        } else {
-          statusHtml = `<span class="m-badge badge-lock">🔒 KİLİTLİ</span>`;
-        }
+        const stateMark = completed
+          ? '<span class="tile-state done">✓</span>'
+          : unlocked
+            ? '<span class="tile-state play">▶</span>'
+            : '<span class="tile-state lock">🔒</span>';
 
-        const scoreLine = best > 0
-          ? `<span class="m-score">Rekor: ${best.toLocaleString('tr-TR')}</span>`
-          : `<span class="m-genre">${mission.genre}</span>`;
-
-        const lockCaption = !unlocked
-          ? `<span class="m-req">Önce ${mission.order - 1}. görevi tamamla</span>`
-          : scoreLine;
-
-        card.innerHTML = `
-          <div class="m-order">${String(mission.order).padStart(2, '0')}</div>
-          <div class="m-icon" aria-hidden="true">${mission.icon}</div>
-          <div class="m-body">
-            <div class="m-top">
-              <strong class="m-title">${mission.title}</strong>
-              ${statusHtml}
-            </div>
-            <p class="m-sub">${mission.subtitle}</p>
-            <div class="m-foot">
-              <span class="m-loc">${mission.location}</span>
-              ${lockCaption}
-            </div>
-          </div>
+        tile.innerHTML = `
+          <span class="tile-num">${String(mission.order).padStart(2, '0')}</span>
+          ${stateMark}
+          <span class="tile-icon" aria-hidden="true">${mission.icon}</span>
+          <span class="tile-name">${mission.shortTitle || mission.title}</span>
         `;
 
-        card.addEventListener('click', () => this._handleMissionSelect(mission));
-        this.els.missionList.appendChild(card);
+        tile.addEventListener('click', () => this._handleMissionSelect(mission));
+        this.els.missionList.appendChild(tile);
       });
     }
 

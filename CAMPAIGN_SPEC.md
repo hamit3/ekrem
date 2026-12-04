@@ -140,7 +140,7 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 
 ---
 
-### Görev 6 — Emeklilere Yardım Et `🔒 PLANLANDI`
+### Görev 6 — Emeklilere Yardım Et `✅ TAMAMLANDI (OYNANABİLİR)`
 - **Tür:** Hızlı Servis & Destek Koordinasyonu (*Time-Management / Arcade Dispatch*)
 - **Konum:** Halk Pazarı, Kent Lokantası & Emekli Dayanışma Meydanı
 - **Hikâye:** Geçim sıkıntısı çeken emeklilerin yanında ol! Meydana gelen emeklilerin ihtiyaçlarını (Pazar Çantası, Fatura Desteği, Kent Lokantası Menüsü, Bayram İkramiyesi) sabırları tükenmeden doğru şekilde ulaştır.
@@ -155,7 +155,7 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 
 ---
 
-### Görev 7 — Öğrencilere Yardım Et `🔒 PLANLANDI`
+### Görev 7 — Öğrencilere Yardım Et `✅ TAMAMLANDI (OYNANABİLİR)`
 - **Tür:** Dinamik Dağıtım & Yakalama Aksiyonu (*Lane Toss & Catch Arcade*)
 - **Konum:** Üniversite Kampüsü, Yurtlar Bölgesi & Metro İstasyonu
 - **Hikâye:** Gençlerin geleceğine omuz ver! Kampüs koridorunda koşan öğrencilere burs zarfları, yurt anahtarları, ücretsiz ulaşım kartları ve ders kitapları ulaştır; bürokrasi engellerini aş.
@@ -169,7 +169,7 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 
 ---
 
-### Görev 8 — Canlı Yayın & Tartışma Arenası `🔒 PLANLANDI` *(Yeni Aşama)*
+### Görev 8 — Canlı Yayın & Tartışma Arenası `✅ TAMAMLANDI (OYNANABİLİR)` *(Yeni Aşama)*
 - **Tür:** Taktiksel Refleks & Argüman Düellosu (*Active Response Duel*)
 - **Konum:** Ulusal Televizyon Stüdyosu (Kameralar, canlı yayın ışıkları, alt bant haber akışı)
 - **Hikâye:** Milyonların izlediği büyük seçim canlı yayınında! Zorlu sorulara, söz kesmelere ve manipülatif alt bantlara en doğru proje ve kanıt kartıyla zamanında yanıt vererek kamuoyu ibresini kazan.
@@ -183,7 +183,7 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 
 ---
 
-### Görev 9 — Sandık Başında Nöbet (Seçim Gecesi) `🔒 PLANLANDI` *(Yeni Aşama)*
+### Görev 9 — Sandık Başında Nöbet (Seçim Gecesi) `✅ TAMAMLANDI (OYNANABİLİR)` *(Yeni Aşama)*
 - **Tür:** Stratejik Harita Savunması (*Real-Time Map Defense*)
 - **Konum:** Seçim Koordinasyon Merkezi & Işıklı Türkiye Haritası
 - **Hikâye:** Seçim akşamı geldi! 7 bölgedeki sandıklardan gelen ıslak imzalı tutanakları topla, elektrik kesintilerini ve veri akışı gecikmelerini anında müşahit göndererek çöz, oylara sahip çık.
@@ -199,7 +199,7 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 
 ---
 
-### Görev 10 (FİNAL) — Büyük Final: Cumhurbaşkanlığı Yürüyüşü & Yemin Töreni `🔒 PLANLANDI` *(Yeni Aşama)*
+### Görev 10 (FİNAL) — Büyük Final: Cumhurbaşkanlığı Yürüyüşü & Yemin Töreni `✅ TAMAMLANDI (OYNANABİLİR)` *(Yeni Aşama)*
 - **Tür:** Epik Çok Aşamalı Final Koşusu & Tören (*Grand Finale Showcase*)
 - **Konum:** Ankara Bulvarları → TBMM Genel Kurulu → Çankaya / Cumhurbaşkanlığı Köşkü
 - **Hikâye:** Tüm yolculuğun zirvesi! Beyazıt'ta başlayan serüven Ankara'da sona eriyor. Önceki 9 görevden kazandığın tüm destekle (öğrenciler, emekliler, seçmen konvoyu, diplomadan gelen ivme) son büyük engelleri aş ve Cumhurbaşkanlığı yeminini et!
@@ -221,8 +221,8 @@ Her yeni görev modülü `window.CampaignMissions.register(missionId, controller
 | **Faz 3** | Görev 3: Seçim Otobüsüyle Türkiye Turu (`js/missions/m03_bus_tour.js`) + Görev 4 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
 | **Faz 4** | Görev 4: Camide Saf Tut (`js/missions/m04_mosque_row.js`) + Görev 5 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
 | **Faz 5** | Görev 5: Dans Etme Oyunu — Horon, Zeybek & Halay (`js/missions/m05_dance.js`) + Görev 6 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
-| **Faz 6** | Görev 6: Emeklilere Yardım Et (`js/missions/m06_retirees.js`) | ⏳ Sırada |
-| **Faz 7** | Görev 7: Öğrencilere Yardım Et (`js/missions/m07_students.js`) | ⏳ Planlandı |
-| **Faz 8** | Görev 8: Canlı Yayın & Tartışma Arenası (`js/missions/m08_tv_debate.js`) | ⏳ Planlandı |
-| **Faz 9** | Görev 9: Sandık Başında Nöbet (`js/missions/m09_ballot_watch.js`) | ⏳ Planlandı |
-| **Faz 10** | Görev 10: Büyük Final — Cumhurbaşkanlığı Yürüyüşü & Yemin Töreni (`js/missions/m10_presidency_finale.js`) | ⏳ Planlandı |
+| **Faz 6** | Görev 6: Emeklilere Yardım Et (`js/missions/m06_retirees.js`) + Görev 7 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
+| **Faz 7** | Görev 7: Öğrencilere Yardım Et (`js/missions/m07_students.js`) + Görev 8 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
+| **Faz 8** | Görev 8: Canlı Yayın & Tartışma Arenası (`js/missions/m08_tv_debate.js`) + Görev 9 Kilit Açma Entegrasyonu | ✅ Tamamlandı |
+| **Faz 9** | Görev 9: Sandık Başında Nöbet (`js/missions/m09_ballot_watch.js`) + Büyük Final Kilit Açma Entegrasyonu | ✅ Tamamlandı |
+| **Faz 10** | Görev 10: Büyük Final — Cumhurbaşkanlığı Yürüyüşü & Yemin Töreni (`js/missions/m10_presidency_finale.js`) + Cumhurbaşkanlığı Mazbatası | ✅ Tamamlandı |
