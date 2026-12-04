@@ -39,6 +39,20 @@
       this.canvas = document.getElementById('gameCanvas');
       this.renderer = new window.GameRenderer(this.canvas);
       this.audio = new window.SoundEngine();
+      this.hub = window.CampaignHub ? new window.CampaignHub() : null;
+      this.suspended = false;
+      this.mission2 = window.PrisonSurvivalGame
+        ? new window.PrisonSurvivalGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission3 = window.TurkeyBusTourGame
+        ? new window.TurkeyBusTourGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission4 = window.MosqueRowGame
+        ? new window.MosqueRowGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
+      this.mission5 = window.DanceArenaGame
+        ? new window.DanceArenaGame(this.canvas, this.audio, this.hub, () => this.showHub())
+        : null;
 
       this.ui = {
         hud: document.getElementById('hud'),
@@ -83,6 +97,9 @@
         playAgainVictoryBtn: document.getElementById('playAgainVictoryBtn'),
         tryEndlessBtn: document.getElementById('tryEndlessBtn'),
         menuFromVictoryBtn: document.getElementById('menuFromVictoryBtn'),
+        backToHubBtn: document.getElementById('backToHubBtn'),
+        nextUnlockBanner: document.getElementById('nextUnlockBanner'),
+        nextUnlockTitle: document.getElementById('nextUnlockTitle'),
         touchJump: document.getElementById('touchJump'),
         touchSlide: document.getElementById('touchSlide'),
         touchSlap: document.getElementById('touchSlap'),
@@ -98,8 +115,47 @@
       this.bannerTimeout = null;
       this.victoryRevealTimeout = null;
 
-      this._initState('menu');
+      this._initState(this.hub ? 'hub' : 'menu');
       this._bindEvents();
+      if (this.hub) {
+        this.hub.onLaunchMission = (mission) => {
+          if (this.mission2) this.mission2.unmount();
+          if (this.mission3) this.mission3.unmount();
+          if (this.mission4) this.mission4.unmount();
+          if (this.mission5) this.mission5.unmount();
+
+          if (mission.id === 'diploma-kosusu') {
+            this.suspended = false;
+            this.renderer.resize();
+            this.openMissionBriefing();
+          } else if (mission.id === 'hapishanede-ayakta-kal' && this.mission2) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission2.openBriefing();
+          } else if (mission.id === 'turkiye-turu-otobusu' && this.mission3) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission3.openBriefing();
+          } else if (mission.id === 'camide-saf-tut' && this.mission4) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission4.openBriefing();
+          } else if (mission.id === 'dans-arenasi' && this.mission5) {
+            this.suspended = true;
+            this._hideAllOverlays();
+            this.ui.hud.classList.add('hidden');
+            this.ui.controlsBar.classList.add('hidden');
+            this.mission5.openBriefing();
+          }
+        };
+        this.hub.openHub();
+      }
       this._loop(performance.now());
     }
 
@@ -122,6 +178,14 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.savedStats));
       } catch (e) {}
       this._refreshBestStrip();
+
+      if (this.hub) {
+        if (wonDiploma) {
+          return this.hub.store.completeMission('diploma-kosusu', this.state.score);
+        }
+        this.hub.store.recordScore('diploma-kosusu', this.state.score);
+      }
+      return null;
     }
 
     _refreshBestStrip() {
@@ -218,7 +282,8 @@
       });
 
       window.addEventListener('keydown', (e) => {
-        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight'].includes(e.code)) {
+        if (this.suspended) return;
+        if (this.state.phase === 'playing' && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowRight'].includes(e.code)) {
           e.preventDefault();
         }
 
@@ -258,6 +323,7 @@
 
       // Mouse left-click on canvas triggers slap!
       this.canvas.addEventListener('mousedown', (e) => {
+        if (this.suspended) return;
         if (e.button !== 0) return;
         if (this.state.phase === 'playing') {
           this._triggerSlap();
@@ -294,6 +360,9 @@
       });
 
       // Overlay buttons
+      if (this.ui.backToHubBtn) {
+        this.ui.backToHubBtn.addEventListener('click', () => this.showHub());
+      }
       this.ui.startBtn.addEventListener('click', () => this.startGame());
       this.ui.pauseBtn.addEventListener('click', () => {
         if (this.state.phase === 'playing') this.pause();
@@ -301,16 +370,16 @@
       });
       this.ui.resumeBtn.addEventListener('click', () => this.resume());
       this.ui.restartFromPauseBtn.addEventListener('click', () => this.startGame());
-      this.ui.menuFromPauseBtn.addEventListener('click', () => this.showMenu());
+      this.ui.menuFromPauseBtn.addEventListener('click', () => this.showHub());
       this.ui.retryBtn.addEventListener('click', () => this.startGame());
-      this.ui.menuFromGoBtn.addEventListener('click', () => this.showMenu());
+      this.ui.menuFromGoBtn.addEventListener('click', () => this.showHub());
       this.ui.playAgainVictoryBtn.addEventListener('click', () => this.startGame());
       this.ui.tryEndlessBtn.addEventListener('click', () => {
         this.selectedMode = 'endless';
         this.ui.modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === 'endless'));
         this.startGame();
       });
-      this.ui.menuFromVictoryBtn.addEventListener('click', () => this.showMenu());
+      this.ui.menuFromVictoryBtn.addEventListener('click', () => this.showHub());
 
       this.ui.muteBtn.addEventListener('click', () => {
         this.audio.init();
@@ -346,7 +415,7 @@
       this.lastTime = performance.now();
     }
 
-    showMenu() {
+    openMissionBriefing() {
       if (this.victoryRevealTimeout) clearTimeout(this.victoryRevealTimeout);
       this._hideAllOverlays();
       this.ui.hud.classList.add('hidden');
@@ -355,7 +424,31 @@
       this._initState('menu');
     }
 
+    showHub() {
+      if (this.victoryRevealTimeout) clearTimeout(this.victoryRevealTimeout);
+      if (this.mission2) this.mission2.unmount();
+      if (this.mission3) this.mission3.unmount();
+      if (this.mission4) this.mission4.unmount();
+      if (this.mission5) this.mission5.unmount();
+      this.suspended = false;
+      this.renderer.resize();
+      this._hideAllOverlays();
+      this.ui.hud.classList.add('hidden');
+      this.ui.controlsBar.classList.add('hidden');
+      this._initState('hub');
+      if (this.hub) {
+        this.hub.openHub();
+      } else {
+        this.ui.startOverlay.classList.remove('hidden');
+      }
+    }
+
+    showMenu() {
+      this.showHub();
+    }
+
     _hideAllOverlays() {
+      if (this.hub) this.hub.hideHub();
       this.ui.startOverlay.classList.add('hidden');
       this.ui.pauseOverlay.classList.add('hidden');
       this.ui.gameOverOverlay.classList.add('hidden');
@@ -522,8 +615,10 @@
       this.lastTime = now;
       const dt = Math.min(0.05, Math.max(0.001, rawDt));
 
-      this._update(dt);
-      this.renderer.render(this.state);
+      if (!this.suspended) {
+        this._update(dt);
+        this.renderer.render(this.state);
+      }
 
       requestAnimationFrame((t) => this._loop(t));
     }
@@ -537,8 +632,8 @@
         return;
       }
 
-      // Live scenic jog on start screen
-      if (s.phase === 'menu') {
+      // Live scenic jog on hub / start screen
+      if (s.phase === 'menu' || s.phase === 'hub') {
         const demoSpeed = 240;
         s.worldScroll += demoSpeed * dt;
         s.visualProgress = (Math.sin(s.time * 0.08) * 0.5 + 0.5) * 0.65;
@@ -1065,7 +1160,16 @@
       s.score += 500; // Diploma completion bonus!
       this._updateHUD();
       this.audio.playVictory();
-      this._saveStats(true);
+      const unlockResult = this._saveStats(true);
+
+      if (this.ui.nextUnlockBanner) {
+        if (unlockResult && unlockResult.nextMission) {
+          this.ui.nextUnlockTitle.textContent = `${unlockResult.nextMission.order}. Görev: ${unlockResult.nextMission.title}`;
+          this.ui.nextUnlockBanner.classList.remove('hidden');
+        } else {
+          this.ui.nextUnlockBanner.classList.add('hidden');
+        }
+      }
 
       this._addPopup(s.player.x + 20, s.player.y - 24, 'DİPLOMA ALINDI! +500', '#ffe08a', true);
       this._spawnConfetti(s.player.x + 40, s.player.y, 75);
